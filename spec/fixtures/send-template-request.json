@@ -1,0 +1,8 @@
+{
+  "from": "Acme <hello@acme.com>",
+  "to": ["user@example.com"],
+  "subject": "Your receipt",
+  "templateKey": "receipt",
+  "variables": { "name": "Sam", "total": "$42.00" },
+  "tracking": false
+}

@@ -1,0 +1,7 @@
+{
+  "success": true,
+  "messageId": "msg_01JEXAMPLE",
+  "accepted": ["user@example.com"],
+  "rejected": [],
+  "response": "250 OK"
+}

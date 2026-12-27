@@ -1,0 +1,7 @@
+{
+  "from": "Acme <hello@acme.com>",
+  "to": "user@example.com",
+  "subject": "Welcome to Acme",
+  "html": "<p>Thanks for signing up.</p>",
+  "text": "Thanks for signing up."
+}
