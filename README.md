@@ -11,7 +11,7 @@ choice.
 | --- | --- | --- |
 | Python | `mailzeno` (PyPI) | Available — see [`python/`](python/) |
 | Go | `github.com/Mailzeno/sdks/go` | Available — see [`go/`](go/) |
-| PHP | `mailzeno/mailzeno` (Packagist) | Coming soon |
+| PHP | `mailzeno/mailzeno` (Packagist) | Available — see [`php/`](php/) |
 | Java | `dev.mailzeno:mailzeno-java` (Maven Central) | Coming soon |
 
 A TypeScript client, [`@mailzeno/client`](https://www.npmjs.com/package/@mailzeno/client),
@@ -63,6 +63,26 @@ result, err := client.Emails.Send(ctx, mailzeno.SendEmailRequest{
 
 Template mode, attachments, tracking opt-out, retries and error handling are
 covered in the [Go README](go/README.md).
+
+## PHP quick start
+
+```bash
+composer require mailzeno/mailzeno
+```
+
+```php
+$client = new MailZeno\MailZeno(getenv('MAILZENO_API_KEY'));
+
+$result = $client->emails->send(new MailZeno\SendEmailRequest(
+    from: 'Acme <hello@acme.com>',
+    to: 'user@example.com',
+    subject: 'Welcome to Acme',
+    html: '<p>Thanks for signing up.</p>',
+));
+```
+
+Template mode, attachments, tracking opt-out, retries and error handling are
+covered in the [PHP README](php/README.md).
 
 ## Shared specification
 
