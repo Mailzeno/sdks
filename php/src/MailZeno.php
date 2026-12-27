@@ -20,7 +20,7 @@ namespace MailZeno;
 final class MailZeno
 {
     public const VERSION = '0.1.0';
-    public const DEFAULT_BASE_URL = 'https://mailzeno.dev';
+    public const DEFAULT_BASE_URL = 'https://api.mailzeno.dev';
     private const MAX_ATTACHMENTS = 5;
     private const MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024;
 
@@ -63,7 +63,7 @@ final class MailZeno
             $headers['Idempotency-Key'] = $request->idempotencyKey;
         }
 
-        $url = $this->baseUrl . '/api/v1/emails';
+        $url = $this->baseUrl . '/v1/emails';
         $attempt = 0;
         while (true) {
             try {

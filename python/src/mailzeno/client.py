@@ -16,7 +16,7 @@ from .types import Attachment, SendEmailResponse, TrackingOptions
 
 __version__ = "0.1.0"
 
-DEFAULT_BASE_URL = "https://mailzeno.dev"
+DEFAULT_BASE_URL = "https://api.mailzeno.dev"
 MAX_ATTACHMENTS = 5
 MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024  # 3 MB decoded
 
@@ -240,7 +240,7 @@ class MailZeno(_BaseClient):
     def _request(
         self, payload: Dict[str, Any], idempotency_key: Optional[str]
     ) -> SendEmailResponse:
-        url = f"{self._base_url}/api/v1/emails"
+        url = f"{self._base_url}/v1/emails"
         last_error: Optional[Exception] = None
         for attempt in range(self._max_retries + 1):
             try:
@@ -323,7 +323,7 @@ class AsyncMailZeno(_BaseClient):
     async def _request(
         self, payload: Dict[str, Any], idempotency_key: Optional[str]
     ) -> SendEmailResponse:
-        url = f"{self._base_url}/api/v1/emails"
+        url = f"{self._base_url}/v1/emails"
         last_error: Optional[Exception] = None
         for attempt in range(self._max_retries + 1):
             try:

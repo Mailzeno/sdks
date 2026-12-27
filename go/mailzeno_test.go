@@ -44,7 +44,7 @@ func TestSendRaw(t *testing.T) {
 	var gotBody map[string]any
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		gotHeaders = r.Header.Clone()
-		if r.URL.Path != "/api/v1/emails" {
+		if r.URL.Path != "/v1/emails" {
 			t.Errorf("path = %s", r.URL.Path)
 		}
 		body, _ := io.ReadAll(r.Body)
@@ -270,7 +270,7 @@ func (f *flakyTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 
 func TestRetryOnNetworkError(t *testing.T) {
 	transport := &flakyTransport{}
-	client := newTestClient(t, "https://mailzeno.dev",
+	client := newTestClient(t, "https://api.mailzeno.dev",
 		mailzeno.WithHTTPClient(&http.Client{Transport: transport}))
 	result, err := client.Emails.Send(context.Background(), rawRequest())
 	if err != nil {

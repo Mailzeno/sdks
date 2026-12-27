@@ -53,7 +53,7 @@ def test_send_success():
     assert result.success is True
     assert result.message_id == "msg_01JEXAMPLE"
     assert result.accepted == ["user@example.com"]
-    assert seen[0]["url"] == "https://mailzeno.dev/api/v1/emails"
+    assert seen[0]["url"] == "https://api.mailzeno.dev/v1/emails"
     assert seen[0]["headers"]["authorization"] == "Bearer mz_test_key"
     assert seen[0]["headers"]["idempotency-key"] == "key-1"
     assert seen[0]["json"] == {
