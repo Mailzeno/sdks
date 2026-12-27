@@ -12,7 +12,7 @@ choice.
 | Python | `mailzeno` (PyPI) | Available — see [`python/`](python/) |
 | Go | `github.com/Mailzeno/sdks/go` | Available — see [`go/`](go/) |
 | PHP | `mailzeno/mailzeno` (Packagist) | Available — see [`php/`](php/) |
-| Java | `dev.mailzeno:mailzeno-java` (Maven Central) | Coming soon |
+| Java | `dev.mailzeno:mailzeno-java` (Maven Central) | Available — see [`java/`](java/) |
 
 A TypeScript client, [`@mailzeno/client`](https://www.npmjs.com/package/@mailzeno/client),
 is published separately.
@@ -83,6 +83,32 @@ $result = $client->emails->send(new MailZeno\SendEmailRequest(
 
 Template mode, attachments, tracking opt-out, retries and error handling are
 covered in the [PHP README](php/README.md).
+
+## Java quick start
+
+```xml
+<dependency>
+  <groupId>dev.mailzeno</groupId>
+  <artifactId>mailzeno-java</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
+
+```java
+MailZeno client = MailZeno.builder()
+        .apiKey(System.getenv("MAILZENO_API_KEY"))
+        .build();
+
+SendEmailResult result = client.emails().send(SendEmailRequest.builder()
+        .from("Acme <hello@acme.com>")
+        .to("user@example.com")
+        .subject("Welcome to Acme")
+        .html("<p>Thanks for signing up.</p>")
+        .build());
+```
+
+Template mode, attachments, tracking opt-out, retries and error handling are
+covered in the [Java README](java/README.md).
 
 ## Shared specification
 
