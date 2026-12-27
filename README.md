@@ -10,7 +10,7 @@ choice.
 | Language | Package | Status |
 | --- | --- | --- |
 | Python | `mailzeno` (PyPI) | Available — see [`python/`](python/) |
-| Go | `github.com/Mailzeno/sdks/go` | Coming soon |
+| Go | `github.com/Mailzeno/sdks/go` | Available — see [`go/`](go/) |
 | PHP | `mailzeno/mailzeno` (Packagist) | Coming soon |
 | Java | `dev.mailzeno:mailzeno-java` (Maven Central) | Coming soon |
 
@@ -40,6 +40,29 @@ print(result.message_id)
 
 Template mode, attachments, tracking opt-out, retries and error handling are
 covered in the [Python README](python/README.md).
+
+## Go quick start
+
+```bash
+go get github.com/Mailzeno/sdks/go
+```
+
+```go
+client, err := mailzeno.NewClient(os.Getenv("MAILZENO_API_KEY"))
+if err != nil {
+	log.Fatal(err)
+}
+
+result, err := client.Emails.Send(ctx, mailzeno.SendEmailRequest{
+	From:    "Acme <hello@acme.com>",
+	To:      []string{"user@example.com"},
+	Subject: "Welcome to Acme",
+	HTML:    "<p>Thanks for signing up.</p>",
+})
+```
+
+Template mode, attachments, tracking opt-out, retries and error handling are
+covered in the [Go README](go/README.md).
 
 ## Shared specification
 
