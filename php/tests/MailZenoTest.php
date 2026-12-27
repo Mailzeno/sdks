@@ -61,7 +61,7 @@ final class MailZenoTest extends TestCase
 
         $request = $transport->requests[0];
         self::assertSame('POST', $request['method']);
-        self::assertSame('https://mailzeno.dev/api/v1/emails', $request['url']);
+        self::assertSame('https://api.mailzeno.dev/v1/emails', $request['url']);
         self::assertSame('Bearer mz_test_key', $request['headers']['Authorization']);
         self::assertSame('application/json', $request['headers']['Content-Type']);
         self::assertSame('mailzeno-php/0.1.0', $request['headers']['User-Agent']);

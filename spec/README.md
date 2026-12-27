@@ -6,7 +6,7 @@ wire format described here.
 
 ## Base URL and authentication
 
-- Canonical base URL: `https://mailzeno.dev`
+- Canonical base URL: `https://api.mailzeno.dev`
 - Authentication: `Authorization: Bearer <API key>` on every request
 - Content type: `application/json`
 - SDKs identify themselves with a `User-Agent` header, e.g.
@@ -14,7 +14,7 @@ wire format described here.
 
 ## Send an email
 
-`POST /api/v1/emails`
+`POST /v1/emails`
 
 ### Request fields
 

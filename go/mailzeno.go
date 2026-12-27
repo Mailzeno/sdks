@@ -33,7 +33,7 @@ import (
 const Version = "0.1.0"
 
 // DefaultBaseURL is the canonical MailZeno API base URL.
-const DefaultBaseURL = "https://mailzeno.dev"
+const DefaultBaseURL = "https://api.mailzeno.dev"
 
 const (
 	maxAttachments     = 5
@@ -257,7 +257,7 @@ func (s *EmailsService) Send(ctx context.Context, req SendEmailRequest) (*SendEm
 }
 
 func (c *Client) do(ctx context.Context, body []byte, idempotencyKey string) (*SendEmailResponse, error) {
-	url := c.baseURL + "/api/v1/emails"
+	url := c.baseURL + "/v1/emails"
 	var lastErr error
 	for attempt := 0; attempt <= c.maxRetries; attempt++ {
 		result, retryAfter, retryable, err := c.attempt(ctx, url, body, idempotencyKey)

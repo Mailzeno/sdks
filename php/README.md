@@ -81,7 +81,7 @@ idempotencyKey: 'order-123-receipt',
 ```php
 $client = new MailZeno(
     apiKey: getenv('MAILZENO_API_KEY'),
-    baseUrl: 'https://mailzeno.dev',   // default
+    baseUrl: 'https://api.mailzeno.dev',   // default
     timeoutSeconds: 10.0,              // per request
     maxRetries: 2,                     // 5xx / 429 / network only
 );

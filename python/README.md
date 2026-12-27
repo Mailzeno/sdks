@@ -87,7 +87,7 @@ async with AsyncMailZeno(api_key="mz_live_...") as client:
 ```python
 client = MailZeno(
     api_key="mz_live_...",
-    base_url="https://mailzeno.dev",  # default
+    base_url="https://api.mailzeno.dev",  # default
     timeout=10.0,                     # seconds, default
     max_retries=2,                    # default; retries 5xx / 429 / network
 )

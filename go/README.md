@@ -99,7 +99,7 @@ IdempotencyKey: "order-1234-receipt",
 
 ```go
 client, err := mailzeno.NewClient(apiKey,
-	mailzeno.WithBaseURL("https://mailzeno.dev"), // default
+	mailzeno.WithBaseURL("https://api.mailzeno.dev"), // default
 	mailzeno.WithTimeout(10*time.Second),          // default, per request
 	mailzeno.WithMaxRetries(2),                    // default
 	mailzeno.WithHTTPClient(myHTTPClient),         // optional
