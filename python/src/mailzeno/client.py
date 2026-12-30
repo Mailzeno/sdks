@@ -14,11 +14,11 @@ import httpx
 from .errors import MailZenoError
 from .types import Attachment, SendEmailResponse, TrackingOptions
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 DEFAULT_BASE_URL = "https://api.mailzeno.dev"
 MAX_ATTACHMENTS = 5
-MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024  # 3 MB decoded
+MAX_ATTACHMENT_TOTAL_BYTES = 3 * 1024 * 1024  # 3 MB total, decoded
 
 
 def _build_payload(
@@ -79,6 +79,7 @@ def _build_attachments(attachments: Sequence[Attachment]) -> List[Dict[str, Any]
     if len(attachments) > MAX_ATTACHMENTS:
         raise ValueError(f"at most {MAX_ATTACHMENTS} attachments are allowed")
     built: List[Dict[str, Any]] = []
+    total_bytes = 0
     for attachment in attachments:
         filename = attachment.get("filename")
         content = attachment.get("content")
@@ -97,8 +98,9 @@ def _build_attachments(attachments: Sequence[Attachment]) -> List[Dict[str, Any]
                 raise ValueError(
                     f"attachment {filename!r} content is not valid base64"
                 ) from None
-        if len(raw) > MAX_ATTACHMENT_BYTES:
-            raise ValueError(f"attachment {filename!r} exceeds the 3 MB limit")
+        total_bytes += len(raw)
+        if total_bytes > MAX_ATTACHMENT_TOTAL_BYTES:
+            raise ValueError("attachments exceed the 3 MB total limit")
         item: Dict[str, Any] = {"filename": filename, "content": encoded}
         content_type = attachment.get("content_type")
         if content_type:

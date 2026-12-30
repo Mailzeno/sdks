@@ -170,6 +170,13 @@ func TestValidation(t *testing.T) {
 		"invalid base64": func(r *mailzeno.SendEmailRequest) {
 			r.Attachments = []mailzeno.Attachment{{Filename: "a.txt", ContentBase64: "!!!"}}
 		},
+		"attachments over total limit": func(r *mailzeno.SendEmailRequest) {
+			twoMB := make([]byte, 2*1024*1024)
+			r.Attachments = []mailzeno.Attachment{
+				{Filename: "a.bin", Content: twoMB},
+				{Filename: "b.bin", Content: twoMB},
+			}
+		},
 	}
 	for name, mutate := range cases {
 		req := rawRequest()
@@ -180,6 +187,28 @@ func TestValidation(t *testing.T) {
 	}
 	if calls.Load() != 0 {
 		t.Fatalf("validation failures must not call the API, got %d calls", calls.Load())
+	}
+}
+
+func TestAttachmentsWithinTotalLimit(t *testing.T) {
+	var calls atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls.Add(1)
+		_, _ = w.Write([]byte(`{"success":true}`))
+	}))
+	defer server.Close()
+	client := newTestClient(t, server.URL)
+	oneMB := make([]byte, 1024*1024)
+	req := rawRequest()
+	req.Attachments = []mailzeno.Attachment{
+		{Filename: "a.bin", Content: oneMB},
+		{Filename: "b.bin", Content: oneMB},
+	}
+	if _, err := client.Emails.Send(context.Background(), req); err != nil {
+		t.Fatalf("attachments within the total limit should pass: %v", err)
+	}
+	if calls.Load() != 1 {
+		t.Fatalf("expected one API call, got %d", calls.Load())
 	}
 }
 

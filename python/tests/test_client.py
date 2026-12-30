@@ -113,11 +113,33 @@ def test_attachment_bytes_encoded_and_validated():
         )
 
     oversized = b"x" * (3 * 1024 * 1024 + 1)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="3 MB total limit"):
         client.emails.send(
             **SEND_KWARGS,
             attachments=[{"filename": "big.bin", "content": oversized}],
         )
+
+    # The limit is on the combined size: two 2 MB files exceed it together.
+    two_mb = b"x" * (2 * 1024 * 1024)
+    with pytest.raises(ValueError, match="3 MB total limit"):
+        client.emails.send(
+            **SEND_KWARGS,
+            attachments=[
+                {"filename": "a.bin", "content": two_mb},
+                {"filename": "b.bin", "content": two_mb},
+            ],
+        )
+
+    # Attachments within the combined limit are accepted.
+    one_mb = b"x" * (1024 * 1024)
+    client.emails.send(
+        **SEND_KWARGS,
+        attachments=[
+            {"filename": "a.bin", "content": one_mb},
+            {"filename": "b.bin", "content": one_mb},
+        ],
+    )
+    assert len(seen[-1]["json"]["attachments"]) == 2
 
 
 def test_tracking_false_payload():

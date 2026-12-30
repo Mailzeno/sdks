@@ -150,6 +150,7 @@ public final class SendEmailRequest {
             if (attachments.size() > 5) {
                 throw new IllegalArgumentException("at most 5 attachments are allowed");
             }
+            long totalBytes = 0;
             for (Attachment a : attachments) {
                 byte[] decoded;
                 try {
@@ -157,8 +158,9 @@ public final class SendEmailRequest {
                 } catch (IllegalArgumentException e) {
                     throw new IllegalArgumentException("attachment " + a.filename() + " content is not valid base64");
                 }
-                if (decoded.length > 3 * 1024 * 1024) {
-                    throw new IllegalArgumentException("attachment " + a.filename() + " exceeds the 3 MB limit");
+                totalBytes += decoded.length;
+                if (totalBytes > 3L * 1024 * 1024) {
+                    throw new IllegalArgumentException("attachments exceed the 3 MB total limit");
                 }
             }
             return new SendEmailRequest(this);

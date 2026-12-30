@@ -64,7 +64,7 @@ Raw mode (`HTML` / `Text`) and template mode are mutually exclusive.
 ## Attachments
 
 Pass raw bytes and the SDK base64-encodes them, or supply
-`ContentBase64` directly. At most 5 attachments, 3 MB each (decoded).
+`ContentBase64` directly. At most 5 attachments, 3 MB total (decoded).
 
 ```go
 Attachments: []mailzeno.Attachment{

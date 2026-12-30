@@ -46,7 +46,7 @@ Use `templateId` instead of `templateKey` to reference a template by ID.
 ## Attachments
 
 Raw content is base64-encoded for you; pass `base64: true` for
-pre-encoded content. Max 5 attachments, 3 MB each (decoded).
+pre-encoded content. Max 5 attachments, 3 MB total (decoded).
 
 ```php
 use MailZeno\Attachment;

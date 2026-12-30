@@ -10,7 +10,7 @@ wire format described here.
 - Authentication: `Authorization: Bearer <API key>` on every request
 - Content type: `application/json`
 - SDKs identify themselves with a `User-Agent` header, e.g.
-  `mailzeno-python/0.1.0`
+  `mailzeno-python/0.1.1`
 
 ## Send an email
 
@@ -28,7 +28,7 @@ wire format described here.
 | `templateId` | string | template mode | ID of a saved template |
 | `templateKey` | string | template mode | Key of a saved template (alternative to `templateId`) |
 | `variables` | object | no | Template variables (template mode) |
-| `attachments` | array | no | Max 5 attachments, max 3 MB each (decoded) |
+| `attachments` | array | no | Max 5 attachments, 3 MB total (decoded) |
 | `tracking` | `false` \| object | no | `false` disables tracking; or `{ "opens": bool, "clicks": bool }` |
 | `smtpId` | string | no | Send through a specific SMTP configuration |
 

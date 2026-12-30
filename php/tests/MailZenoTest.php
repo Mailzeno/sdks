@@ -64,7 +64,7 @@ final class MailZenoTest extends TestCase
         self::assertSame('https://api.mailzeno.dev/v1/emails', $request['url']);
         self::assertSame('Bearer mz_test_key', $request['headers']['Authorization']);
         self::assertSame('application/json', $request['headers']['Content-Type']);
-        self::assertSame('mailzeno-php/0.1.0', $request['headers']['User-Agent']);
+        self::assertSame('mailzeno-php/0.1.1', $request['headers']['User-Agent']);
         self::assertSame('send-123', $request['headers']['Idempotency-Key']);
 
         $payload = $transport->lastPayload();
@@ -122,6 +122,11 @@ final class MailZenoTest extends TestCase
             ['variables' => ['name' => 'Sam']],
             ['attachments' => array_fill(0, 6, new Attachment('a.txt', 'x'))],
             ['attachments' => [new Attachment('a.txt', 'not!base64!', base64: true)]],
+            // The limit is on the combined size: two 2 MB files exceed it together.
+            ['attachments' => [
+                new Attachment('a.bin', str_repeat('x', 2 * 1024 * 1024)),
+                new Attachment('b.bin', str_repeat('x', 2 * 1024 * 1024)),
+            ]],
         ];
         foreach ($cases as $overrides) {
             try {
@@ -131,6 +136,20 @@ final class MailZenoTest extends TestCase
                 self::addToAssertionCount(1);
             }
         }
+    }
+
+    public function testAttachmentsWithinTotalLimit(): void
+    {
+        $transport = new MockTransport([$this->ok()]);
+        $oneMb = str_repeat('x', 1024 * 1024);
+        $result = $this->client($transport)->emails->send($this->rawRequest([
+            'attachments' => [
+                new Attachment('a.bin', $oneMb),
+                new Attachment('b.bin', $oneMb),
+            ],
+        ]));
+        self::assertTrue($result->success);
+        self::assertCount(2, $transport->lastPayload()['attachments']);
     }
 
     public function testClientErrorIsTypedAndNotRetried(): void

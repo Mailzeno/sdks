@@ -90,6 +90,27 @@ class MailZenoTest {
     }
 
     @Test
+    void attachmentsOverTotalLimitRejected() {
+        byte[] twoMb = new byte[2 * 1024 * 1024];
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> raw()
+                .attachment(SendEmailRequest.Attachment.ofBytes("a.bin", twoMb))
+                .attachment(SendEmailRequest.Attachment.ofBytes("b.bin", twoMb))
+                .build());
+        assertTrue(e.getMessage().contains("3 MB total limit"));
+        assertEquals(0, calls.get());
+    }
+
+    @Test
+    void attachmentsWithinTotalLimitAccepted() {
+        byte[] oneMb = new byte[1024 * 1024];
+        client().emails().send(raw()
+                .attachment(SendEmailRequest.Attachment.ofBytes("a.bin", oneMb))
+                .attachment(SendEmailRequest.Attachment.ofBytes("b.bin", oneMb))
+                .build());
+        assertEquals(2, bodies.get(0).get("attachments").size());
+    }
+
+    @Test
     void clientErrorTypedNoRetry() {
         statuses = new int[]{401};
         MailZenoException e = assertThrows(MailZenoException.class,

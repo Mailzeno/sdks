@@ -19,10 +19,10 @@ namespace MailZeno;
  */
 final class MailZeno
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.1.1';
     public const DEFAULT_BASE_URL = 'https://api.mailzeno.dev';
     private const MAX_ATTACHMENTS = 5;
-    private const MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024;
+    private const MAX_ATTACHMENT_TOTAL_BYTES = 3 * 1024 * 1024;
 
     public readonly Emails $emails;
 
@@ -151,6 +151,7 @@ final class MailZeno
             throw new \InvalidArgumentException('at most ' . self::MAX_ATTACHMENTS . ' attachments are allowed');
         }
         $built = [];
+        $totalBytes = 0;
         foreach ($attachments as $attachment) {
             if ($attachment->filename === '') {
                 throw new \InvalidArgumentException('each attachment needs a filename');
@@ -167,9 +168,10 @@ final class MailZeno
                 $raw = $attachment->content;
                 $encoded = base64_encode($raw);
             }
-            if (strlen($raw) > self::MAX_ATTACHMENT_BYTES) {
+            $totalBytes += strlen($raw);
+            if ($totalBytes > self::MAX_ATTACHMENT_TOTAL_BYTES) {
                 throw new \InvalidArgumentException(
-                    "attachment '{$attachment->filename}' exceeds the 3 MB limit"
+                    'attachments exceed the 3 MB total limit'
                 );
             }
             $item = ['filename' => $attachment->filename, 'content' => $encoded];
