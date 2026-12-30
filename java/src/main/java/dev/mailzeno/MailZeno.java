@@ -29,7 +29,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class MailZeno {
 
     public static final String DEFAULT_BASE_URL = "https://api.mailzeno.dev";
-    static final String VERSION = "0.1.0";
+    static final String VERSION = "0.1.1";
 
     private final String apiKey;
     private final String baseUrl;

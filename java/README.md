@@ -11,14 +11,14 @@ Maven:
 <dependency>
   <groupId>dev.mailzeno</groupId>
   <artifactId>mailzeno-java</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
 </dependency>
 ```
 
 Gradle:
 
 ```groovy
-implementation 'dev.mailzeno:mailzeno-java:0.1.0'
+implementation 'dev.mailzeno:mailzeno-java:0.1.1'
 ```
 
 ## Quick start
@@ -66,7 +66,7 @@ client.emails().send(SendEmailRequest.builder()
 ```
 
 Raw mode (`html`/`text`) and template mode (`templateId`/`templateKey`) are
-mutually exclusive. Attachments are limited to 5 files of 3 MB each (decoded).
+mutually exclusive. Attachments are limited to 5 files, 3 MB total (decoded).
 
 ## Configuration
 

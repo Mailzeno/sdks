@@ -42,7 +42,7 @@ result = client.emails.send(
 
 ## Attachments
 
-Up to 5 attachments, 3 MB each. `content` is base64, or raw `bytes` and the
+Up to 5 attachments, 3 MB total (decoded). `content` is base64, or raw `bytes` and the
 SDK encodes it:
 
 ```python

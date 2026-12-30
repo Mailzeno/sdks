@@ -30,16 +30,16 @@ import (
 )
 
 // Version is the SDK version, also sent in the User-Agent header.
-const Version = "0.1.0"
+const Version = "0.1.1"
 
 // DefaultBaseURL is the canonical MailZeno API base URL.
 const DefaultBaseURL = "https://api.mailzeno.dev"
 
 const (
-	maxAttachments     = 5
-	maxAttachmentBytes = 3 * 1024 * 1024 // 3 MB decoded
-	maxResponseBytes   = 1 << 20
-	maxRetryAfter      = 30 * time.Second
+	maxAttachments          = 5
+	maxAttachmentTotalBytes = 3 * 1024 * 1024 // 3 MB total, decoded
+	maxResponseBytes        = 1 << 20
+	maxRetryAfter           = 30 * time.Second
 )
 
 // HTTPClient is the subset of *http.Client the SDK uses. Supply a custom
@@ -208,6 +208,7 @@ func buildAttachments(attachments []Attachment) ([]wireAttachment, error) {
 		return nil, fmt.Errorf("mailzeno: at most %d attachments are allowed", maxAttachments)
 	}
 	built := make([]wireAttachment, 0, len(attachments))
+	totalBytes := 0
 	for _, attachment := range attachments {
 		if strings.TrimSpace(attachment.Filename) == "" {
 			return nil, fmt.Errorf("mailzeno: each attachment needs a filename")
@@ -231,8 +232,9 @@ func buildAttachments(attachments []Attachment) ([]wireAttachment, error) {
 		default:
 			return nil, fmt.Errorf("mailzeno: attachment %q needs content", attachment.Filename)
 		}
-		if size > maxAttachmentBytes {
-			return nil, fmt.Errorf("mailzeno: attachment %q exceeds the 3 MB limit", attachment.Filename)
+		totalBytes += size
+		if totalBytes > maxAttachmentTotalBytes {
+			return nil, fmt.Errorf("mailzeno: attachments exceed the 3 MB total limit")
 		}
 		built = append(built, wireAttachment{
 			Filename:    attachment.Filename,
